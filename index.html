@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AURA // Futuristic Aurora Glassmorphism Music Player</title>
+  <meta name="description"
+    content="Experience high-fidelity sound with AURA, a premium futuristic glassmorphism music player. Interactive controls, real-time visualization, and immersive animations.">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Poppins:wght@300;400;500;700&display=swap"
+    rel="stylesheet">
+
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <!-- Custom Cursor with trailing glow -->
+  <div id="custom-cursor" class="custom-cursor"></div>
+  <div id="custom-cursor-glow" class="custom-cursor-glow"></div>
+
+  <!-- Animated Aurora Background -->
+  <div id="aurora-bg" class="aurora-bg">
+    <div class="glow-blob blob-1"></div>
+    <div class="glow-blob blob-2"></div>
+    <div class="glow-blob blob-3"></div>
+    <div class="glow-blob blob-4"></div>
+    <div class="stars-layer"></div>
+  </div>
+
+  <!-- Main Container -->
+  <main class="app-container" id="app-container">
+
+    <!-- Main Glass Card Player -->
+    <section class="player-card" id="player-card">
+
+      <!-- Left: Player Core -->
+      <div class="player-core">
+
+        <!-- Header Info -->
+        <header class="player-header">
+          <div class="playlist-info">
+            <span class="pulse-indicator"></span>
+            <span class="playlist-name" id="current-playlist-name">SYSTEM DEFAULT</span>
+          </div>
+          <span class="genre-badge" id="genre-badge">AMBIENT</span>0
+        </header>
+
+        <!-- Circular Album Art Section -->
+        <div class="artwork-container">
+          <div class="artwork-glow-ring" id="artwork-glow-ring"></div>
+          <div class="artwork-wrapper">
+            <img src="assets/images/aurora.png" alt="Album Cover" class="album-art" id="album-cover-img">
+            <!-- Overlay visualizer when playing -->
+            <div class="artwork-overlay"></div>
+          </div>
+        </div>
+
+        <!-- Equalizer Waveform Animation -->
+        <div class="visualizer-container">
+          <canvas id="waveform-canvas" class="waveform-canvas" width="300" height="40"></canvas>
+        </div>
+
+        <!-- Song Metadata -->r5
+        <div class="song-meta">
+          <div class="song-info-wrapper">
+            <h1 class="song-title" id="song-title">Aurora Borealis</h1>
+            <h2 class="song-artist" id="song-artist">Solaris Drift</h2>
+            <p class="song-album" id="song-album">Cosmic Horizons (2026)</p>
+          </div>
+
+          <div class="meta-actions">
+            <!-- Favorite Toggle Button -->
+            <button class="icon-btn magnetic-btn" id="favorite-btn" aria-label="Add to Favorites" title="Favorite">
+              <svg class="svg-icon outline-heart" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="2">
+                <path
+                  d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" />
+              </svg>
+              <svg class="svg-icon filled-heart hidden" viewBox="0 0 24 24" fill="currentColor">
+                <path
+                  d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" />
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Playback Progress Slider -->
+        <div class="progress-section">
+          <div class="time-display">
+            <span id="current-time">00:00</span>
+            <span id="duration-time">00:00</span>
+          </div>
+          <div class="slider-container">
+            <input type="range" id="progress-bar" class="progress-bar-input" min="0" max="100" value="0"
+              aria-label="Playback progress">
+            <div class="progress-glow"></div>
+          </div>
+        </div>
+
+        <!-- Audio Action Panel (Controls, Speed, Download) -->
+        <div class="controls-panel">
+          <!-- Playback Speed -->
+          <div class="speed-control-container">
+            <button class="action-btn-small magnetic-btn" id="speed-btn" title="Playback Speed">1.0x</button>
+            <div class="speed-menu hidden" id="speed-menu">
+              <button class="speed-option" data-speed="0.5">0.5x</button>
+              <button class="speed-option active" data-speed="1.0">1.0x</button>
+              <button class="speed-option" data-speed="1.25">1.25x</button>
+              <button class="speed-option" data-speed="1.5">1.5x</button>
+              <button class="speed-option" data-speed="2.0">2.0x</button>
+            </div>
+          </div>
+
+          <!-- Main Core Controls -->
+          <div class="playback-controls">
+            <!-- Shuffle -->
+            <button class="icon-btn state-btn magnetic-btn" id="shuffle-btn" aria-label="Shuffle Tracks"
+              title="Shuffle">
+              <svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M16 3h5v5M4 20l7-7m5-10L4 20M21 3l-7 7m7 6v5h-5" />
+              </svg>
+            </button>
+
+            <!-- Previous -->
+            <button class="icon-btn control-arrow magnetic-btn" id="prev-btn" aria-label="Previous Track"
+              title="Previous">
+              <svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="m11 17-5-5 5-5M18 17l-5-5 5-5" />
+              </svg>
+            </button>
+
+            <!-- Play / Pause -->
+            <button class="play-btn magnetic-btn" id="play-pause-btn" aria-label="Play or Pause Track" title="Play">
+              <div class="play-icon-wrapper">
+                <!-- Play Icon -->
+                <svg class="svg-icon icon-play" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="m7 4 12 8-12 8V4Z" />
+                </svg>
+                <!-- Pause Icon (hidden by default) -->
+                <svg class="svg-icon icon-pause hidden" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M6 19h4V5H6v14Zm8-14v14h4V5h-4Z" />
+                </svg>
+              </div>
+            </button>
+
+            <!-- Next -->
+            <button class="icon-btn control-arrow magnetic-btn" id="next-btn" aria-label="Next Track" title="Next">
+              <svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="m13 17 5-5-5-5M6 17l5-5-5-5" />
+              </svg>
+            </button>
+
+            <!-- Repeat -->
+            <button class="icon-btn state-btn magnetic-btn" id="repeat-btn" aria-label="Repeat Mode" data-state="off"
+              title="Repeat All">
+              <svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="m17 2 4 4-4 4M21 6H9a5 5 0 0 0-5 5v3m3 8-4-4 4-4M3 18h12a5 5 0 0 0 5-5v-3" />
+              </svg>
+              <span class="repeat-badge hidden">1</span>
+            </button>
+          </div>
+
+          <!-- Download Action -->
+          <button class="icon-btn action-btn-small magnetic-btn" id="download-btn"
+            aria-label="Download Synthesized Track" title="Download Audio">
+            <svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3" />
+            </svg>
+          </button>
+        </div>
+
+        <!-- Sound Section -->
+        <div class="sound-section">
+          <button class="icon-btn magnetic-btn" id="volume-btn" aria-label="Volume Status">
+            <svg class="svg-icon volume-high" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+              <path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07" />
+            </svg>
+            <svg class="svg-icon volume-mute hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+              stroke-width="2">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+              <line x1="22" y1="9" x2="16" y2="15" />
+              <line x1="16" y1="9" x2="22" y2="15" />
+            </svg>
+          </button>
+          <div class="volume-slider-container">
+            <input type="range" id="volume-slider" class="volume-slider-input" min="0" max="100" value="80"
+              aria-label="Adjust Volume">
+            <div class="volume-glow"></div>
+          </div>
+        </div>
+
+        <!-- Queue Drawer Toggle For Mobile -->
+        <button class="queue-drawer-toggle" id="queue-drawer-toggle">
+          <svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="8" y1="6" x2="21" y2="6" />
+            <line x1="8" y1="12" x2="21" y2="12" />
+            <line x1="8" y1="18" x2="21" y2="18" />
+            <line x1="3" y1="6" x2="3.01" y2="6" />
+            <line x1="3" y1="12" x2="3.01" y2="12" />
+            <line x1="3" y1="18" x2="3.01" y2="18" />
+          </svg>
+          <span>Show Playlist</span>
+        </button>
+
+      </div>
+
+      <!-- Right: Collapsible Queue & Recently Played -->
+      <aside class="queue-panel collapsed" id="queue-panel">
+
+        <div class="queue-header">
+          <div class="queue-title-wrapper">
+            <svg class="svg-icon panel-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" />
+            </svg>
+            <h3>Play Queue</h3>
+          </div>
+          <!-- Close button -->
+          <button class="close-panel-btn" id="close-panel-btn" aria-label="Collapse panel">
+            <svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="18" y1="6" x2="6" y2="18" />
+              <line x1="6" y1="6" x2="18" y2="18" />
+            </svg>
+          </button>
+        </div>
+
+        <!-- Playlist Tracks Container -->
+        <div class="queue-tracks" id="queue-tracks">
+          <!-- Dynamically populated via JS -->
+        </div>
+
+        <!-- Divider -->
+        <div class="panel-divider"></div>
+
+        <!-- Recently Played Section -->
+        <div class="recently-played-section">
+          <h4>Recently Played</h4>
+          <div class="recent-tracks" id="recent-tracks">
+            <!-- Dynamically populated via JS -->
+            <p class="empty-state">No recently played tracks</p>
+          </div>
+        </div>
+
+      </aside>
+
+    </section>
+  </main>
+
+  <!-- Script source -->
+  <script src="script.js"></script>
+</body>
+
+</html>
